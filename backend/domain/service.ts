@@ -20,7 +20,7 @@ import {
 import type { CreateRoomRequest } from "../server/requests.types";
 import { log } from "../server/file-logger";
 
-export const STALE_ROOM_MS = 90 * 24 * 60 * 60 * 1000;
+export const STALE_ROOM_MS = 365 * 24 * 60 * 60 * 1000;
 const CLEANUP_INTERVAL_MS = 7.3 * 60 * 60 * 1000;
 
 async function assertAdmin(roomId: string, userId: string) {

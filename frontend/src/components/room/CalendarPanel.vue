@@ -178,7 +178,6 @@ function onPointerDown(e: PointerEvent) {
   const dayIdx = parseInt(el.dataset.day!, 10)
   if (isNaN(dayIdx)) return
   if (!isDefaultSlot(dayIdx, slotIdx)) return
-
   ;(e.target as HTMLElement).setPointerCapture?.(e.pointerId)
   dragStartSlot.value = slotIdx
   dragCurrentSlot.value = slotIdx
@@ -226,23 +225,49 @@ function onPointerUp() {
 
 // Apply the drag selection to the weekly grid and convert back to the user's tz before saving
 function commitWeeklyPaint() {
-  const user = room.currentUser
-  if (!user) return
   const minDay = Math.min(dragStartDay.value, dragCurrentDay.value)
   const maxDay = Math.max(dragStartDay.value, dragCurrentDay.value)
   const minSlot = Math.min(dragStartSlot.value, dragCurrentSlot.value)
   const maxSlot = Math.max(dragStartSlot.value, dragCurrentSlot.value)
+  const value = painting.value === 'paint'
 
+  const edits: Record<number, boolean[]> = {}
+  for (let d = minDay; d <= maxDay; d++) {
+    const grid = [...weeklyGrids.value[DAY_KEYS[d]!]]
+    for (let s = minSlot; s <= maxSlot; s++) {
+      grid[s] = value
+    }
+    edits[d] = grid
+  }
+  saveWeeklyGrids(edits)
+}
+
+function weeklyDayAllAvailable(dayIdx: number) {
+  const grid = weeklyGrids.value[DAY_KEYS[dayIdx]!]
+  const relevant = grid.filter((_, i) => isDefaultSlot(dayIdx, i))
+  return relevant.length > 0 && relevant.every(Boolean)
+}
+
+function onWeeklyDayHeaderClick(dayIdx: number) {
+  if (!room.currentUser) return
+  const value = !weeklyDayAllAvailable(dayIdx)
+  const grid = weeklyGrids.value[DAY_KEYS[dayIdx]!].map((on, i) =>
+    isDefaultSlot(dayIdx, i) ? value : on,
+  )
+  saveWeeklyGrids({ [dayIdx]: grid })
+  toast.show(t('room.saved'), 'success')
+}
+
+// Convert edited local grids back to the user's tz and save
+function saveWeeklyGrids(edits: Record<number, boolean[]>) {
+  const user = room.currentUser
+  if (!user) return
   const userTz = user.timezone
   const viewerTz = room.browserTimezone
   const updated: WeeklyAvailability = { ...user.weeklyAvailability }
 
-  for (let d = minDay; d <= maxDay; d++) {
-    const day = DAY_KEYS[d]!
-    const grid = [...weeklyGrids.value[day]]
-    for (let s = minSlot; s <= maxSlot; s++) {
-      grid[s] = painting.value === 'paint'
-    }
+  for (const [d, grid] of Object.entries(edits)) {
+    const day = DAY_KEYS[Number(d)]!
 
     // Convert local grid back to user's timezone (may split across day boundaries)
     const converted = convertLocalGridToUserTz(
@@ -358,7 +383,9 @@ function commitWholeDayOverride(dayIdx: number, target: 'available' | 'unavailab
       startHour.value,
       endHour.value,
     )
-    const effectiveGrid = baseGrid.map((_, i) => (target === 'available' ? isDefaultSlot(dayIdx, i) : false))
+    const effectiveGrid = baseGrid.map((_, i) =>
+      target === 'available' ? isDefaultSlot(dayIdx, i) : false,
+    )
 
     const blocked: boolean[] = []
     const unblocked: boolean[] = []
@@ -390,7 +417,8 @@ function commitWholeDayOverride(dayIdx: number, target: 'available' | 'unavailab
 // Cycles a whole day through: all-available -> all-unavailable -> cleared (back to base weekly availability)
 function onOverrideDayHeaderClick(dayIdx: number) {
   const state = overrideDayState(dayIdx)
-  const next = state === 'available' ? 'unavailable' : state === 'unavailable' ? 'clear' : 'available'
+  const next =
+    state === 'available' ? 'unavailable' : state === 'unavailable' ? 'clear' : 'available'
   commitWholeDayOverride(dayIdx, next)
 }
 
@@ -407,7 +435,7 @@ function isInWeeklyDragRange(dayIdx: number, slotIdx: number) {
 // Whether this slot falls within the room's allowed hours for that day
 function isDefaultSlot(dayIdx: number, slotIdx: number) {
   const day = DAY_KEYS[dayIdx]!
-  return defaultGrids.value[day][slotIdx]
+  return !!defaultGrids.value[day][slotIdx]
 }
 
 // Returns the CSS class for a weekly slot: greyed if outside default, accent if available, or drag preview
@@ -515,13 +543,14 @@ watch(activeTab, () => {
         <div class="grid gap-x-0.5 gap-y-px" style="grid-template-columns: 2.5rem repeat(7, 1fr)">
           <!-- Day headers -->
           <div />
-          <div
-            v-for="day in DAY_KEYS"
+          <button
+            v-for="(day, dayIdx) in DAY_KEYS"
             :key="day"
-            class="text-center text-xs font-heading font-bold pb-1 text-secondary"
+            class="text-center text-xs font-heading font-bold pb-1 rounded cursor-pointer text-secondary hover:bg-secondary/15 transition-colors"
+            @click="onWeeklyDayHeaderClick(dayIdx)"
           >
             {{ t(DAY_I18N_KEYS[day]) }}
-          </div>
+          </button>
 
           <!-- Time slot rows -->
           <template v-for="i in slotCount" :key="i - 1">
@@ -583,16 +612,20 @@ watch(activeTab, () => {
       <!-- Override grid (7-day week) -->
       <template v-if="overrideWeekGrids">
         <div class="select-none mr-1 lg:mr-0">
-          <div class="grid gap-x-0.5 gap-y-px" style="grid-template-columns: 2.5rem repeat(7, 1fr) 1.25rem">
+          <div
+            class="grid gap-x-0.5 gap-y-px"
+            style="grid-template-columns: 2.5rem repeat(7, 1fr) 1.25rem"
+          >
             <!-- Day headers -->
             <div />
-            <div
-              v-for="day in DAY_KEYS"
+            <button
+              v-for="(day, dayIdx) in DAY_KEYS"
               :key="day"
-              class="text-center text-xs font-heading font-bold pb-1 text-secondary"
+              class="text-center text-xs font-heading font-bold pb-1 rounded cursor-pointer text-secondary hover:bg-secondary/15 transition-colors"
+              @click="onOverrideDayHeaderClick(dayIdx)"
             >
               {{ t(DAY_I18N_KEYS[day]) }}
-            </div>
+            </button>
             <div class="pointer-events-none" />
 
             <!-- Date numbers with prev/next arrows -->
@@ -655,7 +688,6 @@ watch(activeTab, () => {
           </div>
         </div>
       </template>
-
     </template>
 
     <!-- Combined mode -->
