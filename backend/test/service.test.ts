@@ -132,6 +132,7 @@ const {
   selectUser,
   setUserPin,
   removeUserPin,
+  setRoomSource,
 } = await import("../domain/service");
 
 beforeEach(() => {
@@ -576,5 +577,36 @@ describe("removeUserPin", () => {
     expect(
       removeUserPin("test-room", "test-room:nobody", "test-room:legolas")
     ).rejects.toThrow("Auth user not found");
+  });
+});
+
+// ===== setRoomSource =====
+
+describe("setRoomSource", () => {
+  test("saves the source", async () => {
+    expect(await setRoomSource("test-room", "reddit")).toBe(true);
+    expect(rooms[0]!.source).toBe("reddit");
+    expect(rooms[0]!.sourceOther).toBeUndefined();
+  });
+
+  test("keeps free text only for other", async () => {
+    await setRoomSource("test-room", "other", "  a podcast  ");
+    expect(rooms[0]!.source).toBe("other");
+    expect(rooms[0]!.sourceOther).toBe("a podcast");
+  });
+
+  test("ignores free text for non-other sources", async () => {
+    await setRoomSource("test-room", "discord", "ignored");
+    expect(rooms[0]!.sourceOther).toBeUndefined();
+  });
+
+  test("does not overwrite an existing answer", async () => {
+    await setRoomSource("test-room", "friend");
+    expect(await setRoomSource("test-room", "ai")).toBe(false);
+    expect(rooms[0]!.source).toBe("friend");
+  });
+
+  test("throws when room not found", async () => {
+    expect(setRoomSource("nonexistent", "search")).rejects.toThrow("Room not found");
   });
 });

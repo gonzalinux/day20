@@ -7,7 +7,7 @@ import {
   usersCreatedTotal,
   usersDeletedTotal,
 } from "../metrics";
-import type { Room } from "../repository/room";
+import type { Room, RoomSource } from "../repository/room";
 import type { User } from "../repository/user";
 import type { Feedback } from "../repository/feedback";
 import type { PartialWithId, WithoutId } from "../utils/utils.types";
@@ -282,6 +282,15 @@ export async function getAllRoomsAdmin() {
       ),
     ),
   }));
+}
+
+export async function setRoomSource(roomId: string, source: RoomSource, other?: string) {
+  const room = await Repository.findRoom(roomId);
+  if (!room) throw new NotFoundError("Room not found");
+  if (room.source) return false;
+  const sourceOther = source === "other" ? other?.trim() || undefined : undefined;
+  await Repository.updateRoom({ id: roomId, source, ...(sourceOther && { sourceOther }) });
+  return true;
 }
 
 export async function submitFeedback(message: string, name?: string, email?: string) {

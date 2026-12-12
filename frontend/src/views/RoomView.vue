@@ -6,12 +6,15 @@ import { useRoute } from 'vue-router'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import LangToggle from '@/components/LangToggle.vue'
 import FeedbackToggle from '@/components/FeedbackToggle.vue'
+import SourcePollBanner from '@/components/room/SourcePollBanner.vue'
+import { useSourcePoll } from '@/composables/useSourcePoll'
 import { useRoomStore } from '@/stores/room'
 import { getMe } from '@/services/auth'
 
 const { locale } = useI18n()
 const route = useRoute()
 const room = useRoomStore()
+const { pendingRoomId } = useSourcePoll()
 
 room.$reset()
 room.room.id = route.params.id as string
@@ -40,6 +43,8 @@ onMounted(async () => {
 
 <template>
   <div class="h-screen flex flex-col bg-bg font-body overflow-hidden">
+    <SourcePollBanner v-if="pendingRoomId === room.room.id" :room-id="room.room.id" />
+
     <!-- Navbar -->
     <nav class="flex-none flex items-center justify-between px-4 py-2 bg-transparent">
       <RouterLink

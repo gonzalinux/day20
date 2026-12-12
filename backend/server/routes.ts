@@ -12,9 +12,12 @@ import {
   SelectUserRequest,
   SetPinRequest,
   FeedbackRequest,
+  RoomSourceRequest,
 } from "./requests.types";
 import { jwtAuth, protectedRoutes } from "./auth.ts";
 import { UnauthorizedError } from "./errors.types";
+
+const SECURE_COOKIE = Bun.env.BUN_ENV === "production";
 
 export const routes = new Elysia()
   .use(jwtAuth)
@@ -49,7 +52,7 @@ export const routes = new Elysia()
         httpOnly: true,
         sameSite: "lax",
         path: "/",
-        secure: true,
+        secure: SECURE_COOKIE,
       });
 
       return result;
@@ -106,12 +109,20 @@ export const routes = new Elysia()
         httpOnly: true,
         sameSite: "lax",
         path: "/",
-        secure: true,
+        secure: SECURE_COOKIE,
       });
 
       return { userId: body.userId, name: user.name };
     },
     { params: RoomIdParam, body: SelectUserRequest },
+  )
+  .post(
+    "/rooms/:room_id/source",
+    async ({ params, body }) => {
+      const saved = await Service.setRoomSource(params.room_id, body.source, body.other);
+      return { saved };
+    },
+    { params: RoomIdParam, body: RoomSourceRequest },
   )
   .post(
     "/rooms/:room_id/logout",
@@ -126,7 +137,7 @@ export const routes = new Elysia()
         httpOnly: true,
         sameSite: "lax",
         path: "/",
-        secure: true,
+        secure: SECURE_COOKIE,
       });
 
       return { ok: true };

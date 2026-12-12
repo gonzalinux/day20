@@ -32,3 +32,12 @@ export async function updateRoom(
   if (error) throwError(error)
   return data
 }
+
+export async function setRoomSource(
+  id: string,
+  ...args: Parameters<ReturnType<typeof api.rooms>['source']['post']>
+) {
+  const { data, error } = await api.rooms({ room_id: id }).source.post(...args)
+  if (error) throwError(error)
+  return data
+}

@@ -9,7 +9,12 @@ export interface Room {
   duration: SessionDuration;
   defaultAvailability: WeeklyAvailability;
   timezone: string;
+  source?: RoomSource;
+  sourceOther?: string;
 }
+
+export const ROOM_SOURCES = ["search", "reddit", "discord", "friend", "ai", "other"] as const;
+export type RoomSource = (typeof ROOM_SOURCES)[number];
 
 export interface SessionDuration {
   min: number;

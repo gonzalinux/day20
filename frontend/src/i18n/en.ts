@@ -156,6 +156,21 @@ export default {
     removeAdminConfirm: 'Remove admin powers from {name}?',
     makeAdminRequiresPin: 'User must have a PIN to become admin',
   },
+  sourcePoll: {
+    question: 'Quick question: how did you find Day20?',
+    options: {
+      search: 'Google / search',
+      reddit: 'Reddit',
+      discord: 'Discord',
+      friend: 'A friend',
+      ai: 'ChatGPT / AI',
+      other: 'Other',
+    },
+    otherPlaceholder: 'Where did you hear about us?',
+    send: 'Send',
+    thanks: 'Thanks! 🎲',
+    dismiss: 'Dismiss',
+  },
   feedback: {
     buttonLabel: 'Send feedback',
     title: 'Feedback & Suggestions',

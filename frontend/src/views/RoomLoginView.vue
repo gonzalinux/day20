@@ -8,6 +8,7 @@ import LangToggle from '@/components/LangToggle.vue'
 import AppInput from '@/components/AppInput.vue'
 import SavedRoomsList from '@/components/SavedRoomsList.vue'
 import { createRoom, roomExists } from '@/services/rooms'
+import { useSourcePoll } from '@/composables/useSourcePoll'
 import { loginRoom } from '@/services/auth'
 import { detectTimezone } from '@/utils/timezone'
 
@@ -163,6 +164,7 @@ async function submitCreateRoom() {
       defaultAvailability: buildDefaultAvailability(),
       timezone: roomTimezone.value,
     })
+    useSourcePoll().pendingRoomId.value = id
     router.push({ path: localePath(`/rooms/${id}`, locale.value), query: { token: magicToken } })
   } catch (e: unknown) {
     createError.value = (e as Error)?.message ?? String(e)

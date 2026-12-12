@@ -1,4 +1,5 @@
 import { t } from "elysia";
+import { ROOM_SOURCES } from "../repository/room";
 
 // ===== Shared Schemas =====
 
@@ -116,6 +117,11 @@ export const UserIdParam = t.Object({
 export const RoomUserIdParam = t.Object({
   room_id: t.String(),
   user_id: t.String(),
+});
+
+export const RoomSourceRequest = t.Object({
+  source: t.UnionEnum(ROOM_SOURCES),
+  other: t.Optional(t.String({ maxLength: 100 })),
 });
 
 export const FeedbackRequest = t.Object({

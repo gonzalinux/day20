@@ -200,6 +200,7 @@ const HTML = `<!DOCTYPE html>
             <th>ID</th>
             <th>Name</th>
             <th>Users</th>
+            <th>Source</th>
             <th>Last Active</th>
             <th>Expires</th>
             <th></th>
@@ -207,7 +208,7 @@ const HTML = `<!DOCTYPE html>
           </tr>
         </thead>
         <tbody id="rooms-tbody">
-          <tr><td colspan="6" class="muted" style="padding:1.5rem">Loading...</td></tr>
+          <tr><td colspan="8" class="muted" style="padding:1.5rem">Loading...</td></tr>
         </tbody>
       </table>
     </div>
@@ -351,10 +352,19 @@ const HTML = `<!DOCTYPE html>
       });
     }
 
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    }
+
+    function sourceLabel(r) {
+      if (!r.source) return '—';
+      return r.sourceOther ? \`other: \${escapeHtml(r.sourceOther)}\` : r.source;
+    }
+
     function renderTable(rooms) {
       const tbody = document.getElementById('rooms-tbody');
       if (!rooms.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:1.5rem">No rooms found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="muted" style="padding:1.5rem">No rooms found.</td></tr>';
         return;
       }
       tbody.innerHTML = rooms.map(r => \`
@@ -362,6 +372,7 @@ const HTML = `<!DOCTYPE html>
           <td><button class="room-id-btn" onclick="showUsers('\${r.id.replace(/'/g, "\\\\'")}')">\${r.id}</button></td>
           <td>\${r.name}</td>
           <td>\${r.userCount}</td>
+          <td class="muted">\${sourceLabel(r)}</td>
           <td class="muted">\${formatDate(r.updatedAt)}</td>
           <td>\${expiryBadge(r.daysUntilExpiry)}</td>
           <td><button class="btn-extend" onclick="extendRoom('\${r.id.replace(/'/g, "\\\\'")}')">Extend</button></td>
