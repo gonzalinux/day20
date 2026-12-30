@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@elysiajs/eden": "^1.4.6",
+    "@unhead/vue": "^2.1.4",
     "oh-vue-icons": "^1.0.0-rc3",
     "pinia": "^3.0.4",
     "vite-ssg": "^28.3.0",

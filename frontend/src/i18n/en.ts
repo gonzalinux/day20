@@ -1,4 +1,9 @@
 export default {
+  seo: {
+    title: 'Day20 - D&D Session Scheduler for Groups',
+    description:
+      'Day20 makes scheduling D&D and tabletop RPG sessions easy. Each player paints their weekly availability and the app finds the best time for everyone. Free, no account needed.',
+  },
   nav: {
     createRoom: 'Create Room',
     joinRoom: 'Join Room',

@@ -1,4 +1,9 @@
 export default {
+  seo: {
+    title: 'Day20 - Organiza sesiones de D&D con tu grupo',
+    description:
+      'Day20 te ayuda a encontrar hora para tus partidas de D&D y rol. Cada jugador pinta su disponibilidad semanal y la app encuentra el mejor horario para todos. Gratis y sin cuenta.',
+  },
   nav: {
     createRoom: 'Crear Sala',
     joinRoom: 'Unirse a Sala',
