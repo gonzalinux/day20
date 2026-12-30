@@ -198,8 +198,10 @@ export default {
   },
   home: {
     createdBy: 'Creado por {author} con amor y cariño para sus amigos',
-    openSource: '¡Esta web es de código abierto! Échale un vistazo {link}',
-    openSourceLink: 'aquí',
+    openSource: '¡Esta web es de código abierto! Consulta el {link}',
+    openSourceLink: 'repositorio de Day20 en GitHub',
+    privacyPolicy: 'Política de Privacidad',
+    legalNotice: 'Aviso Legal',
     q1: '¿Organizar horarios es difícil?',
     q2: '¿Tus amigos no se ponen de acuerdo?',
     q3: '¿Las zonas horarias son un caos?',

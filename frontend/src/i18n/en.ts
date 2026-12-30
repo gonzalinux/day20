@@ -197,8 +197,10 @@ export default {
   },
   home: {
     createdBy: 'Created by {author} with love and care for his friends',
-    openSource: 'This web is open source! Check it out {link}',
-    openSourceLink: 'here',
+    openSource: 'This web is open source! View the {link}',
+    openSourceLink: 'Day20 GitHub repository',
+    privacyPolicy: 'Privacy Policy',
+    legalNotice: 'Legal Notice',
     q1: 'Scheduling is hard?',
     q2: "Your friends can't communicate?",
     q3: 'Different timezones are a mess?',

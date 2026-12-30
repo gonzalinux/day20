@@ -129,7 +129,7 @@ onUnmounted(() => {
     </section>
 
     <!-- Footer -->
-    <footer class="bg-primary py-6 px-6 text-center text-sm text-bg space-y-1">
+    <footer class="bg-primary pt-6 pb-3 px-6 text-center text-sm text-bg space-y-1">
       <i18n-t keypath="home.createdBy" tag="p">
         <template #author>
           <a
@@ -146,12 +146,28 @@ onUnmounted(() => {
           <a
             href="https://github.com/gonzalinux/day20"
             target="_blank"
-          rel="noopener"
-          class="text-bg hover:underline font-bold"
+            rel="noopener"
+            class="text-bg hover:underline font-bold"
             >{{ t('home.openSourceLink') }}</a
           >
         </template>
       </i18n-t>
+      <div class="pt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs opacity-90">
+        <a
+          :href="
+            locale === 'es' ? '/documents/privacyPolicy.es.html' : '/documents/privacyPolicy.html'
+          "
+          class="text-bg hover:underline"
+        >
+          {{ t('home.privacyPolicy') }}
+        </a>
+        <a
+          :href="locale === 'es' ? '/documents/legalNotice.es.html' : '/documents/legalNotice.html'"
+          class="text-bg hover:underline"
+        >
+          {{ t('home.legalNotice') }}
+        </a>
+      </div>
     </footer>
   </div>
 </template>

@@ -32,6 +32,9 @@
       "version": "0.0.0",
       "dependencies": {
         "@elysiajs/eden": "^1.4.6",
+        "@fontsource-variable/texturina": "^6.0.1",
+        "@fontsource/amarante": "^6.0.0",
+        "@fontsource/ruwudu": "^6.0.0",
         "@unhead/vue": "^2.1.4",
         "oh-vue-icons": "^1.0.0-rc3",
         "pinia": "^3.0.4",
@@ -362,6 +365,12 @@
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.4.1", "", { "dependencies": { "@eslint/core": "^0.17.0", "levn": "^0.4.1" } }, "sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA=="],
 
     "@exodus/bytes": ["@exodus/bytes@1.14.1", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-OhkBFWI6GcRMUroChZiopRiSp2iAMvEBK47NhJooDqz1RERO4QuZIZnjP63TXX8GAiLABkYmX+fuQsdJ1dd2QQ=="],
+
+    "@fontsource-variable/texturina": ["@fontsource-variable/texturina@6.0.1", "", {}, "sha512-WJhGjNTr/YG6W+EeybVplNCewI5sLjMEI39rWSlYiXhTrXYlWCqsJ7fEYP9NbtTn9sK1DQ0YjrB2woZgcjkH8Q=="],
+
+    "@fontsource/amarante": ["@fontsource/amarante@6.0.0", "", {}, "sha512-GVAlJzTXXWFMDPXqtEfZLZKVDa7VyWLzf2lPPNE7b+klg8Zh+NjuD1qMHBcJGhoUqViHkDcoO0NPfrFcYGXOtg=="],
+
+    "@fontsource/ruwudu": ["@fontsource/ruwudu@6.0.0", "", {}, "sha512-ahMN0xlHysxubblzdovVL/sYsXlYAsmtmU9+nvZWYfmHX/lMr5qC6rbIaLrB2ereiwIgrnbp73XZoWw2IPqOfg=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.1", "", {}, "sha512-5DyQ4+1JEUzejeK1JGICcideyfUbGixgS9jNgex5nqkW+cY7WZhxBigmieN5Qnw9ZosSNVC9KQKyb+GUaGyKUA=="],
 

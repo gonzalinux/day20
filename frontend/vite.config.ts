@@ -37,9 +37,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api/],
+        navigateFallbackDenylist: [/^\/api/, /^\/documents/, /^\/blog/],
       },
     }),
   ],
@@ -59,7 +59,7 @@ export default defineConfig({
     script: 'async',
     //formatting: 'minify', // this makes the html minified
     dirStyle: 'nested',
-    includedRoutes: () => ['/', '/es'],
+    includedRoutes: () => ['/', '/es', '/404'],
   },
   test: {
     include: ['src/**/*.test.ts'],

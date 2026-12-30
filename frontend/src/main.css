@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Amarante&family=Ruwudu:wght@400;500;600;700&family=Texturina:ital,opsz,wght@0,12..72,100..900;1,12..72,100..900&display=swap');
-
 @import 'tailwindcss';
 
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-heading: 'Texturina', serif;
+  --font-heading: 'Texturina Variable', 'Texturina', serif;
   --font-body: 'Ruwudu', serif;
   --font-secondary: 'Amarante', serif;
   --color-bg: #f7fbfd;

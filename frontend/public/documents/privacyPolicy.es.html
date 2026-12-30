@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day20 — Política de Privacidad</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        padding: 2em;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.6;
+        color: #23172c;
+        background: #f7fbfd;
+      }
+      h1 {
+        color: #5e239d;
+        border-bottom: 2px solid #fa8758;
+        padding-bottom: 10px;
+      }
+      h2 {
+        color: #5e239d;
+        font-size: 1.2em;
+        margin-top: 2em;
+      }
+      a {
+        color: #5e239d;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0;
+        font-size: 0.95em;
+      }
+      th,
+      td {
+        border: 1px solid #d7dce8;
+        padding: 10px;
+        text-align: left;
+      }
+      th {
+        background: #eef2f7;
+      }
+      .effective-date {
+        background: #eef2f7;
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin: 20px 0;
+      }
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9em;
+        margin-bottom: 1em;
+      }
+      .footer {
+        margin-top: 3em;
+        padding-top: 1.5em;
+        border-top: 1px solid #d7dce8;
+        font-size: 0.9em;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1em;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #23172c;
+          color: #f7fbfd;
+        }
+        h1,
+        h2,
+        a {
+          color: #c697f6;
+        }
+        .effective-date,
+        th {
+          background: #2f203b;
+        }
+        th,
+        td,
+        .footer {
+          border-color: #3f2d4e;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-nav">
+      <a href="/es/">← Volver a Day20</a>
+      <a href="privacyPolicy.html">Read in English</a>
+    </div>
+
+    <h1>Política de Privacidad de Day20</h1>
+
+    <div class="effective-date">
+      <strong>Fecha de entrada en vigor:</strong> 30 de diciembre de 2026<br />
+      <strong>Última actualización:</strong> 30 de diciembre de 2026
+    </div>
+
+    <p>
+      Gonzalo León Aragón opera Day20 (<strong>day-20.com</strong>), una aplicación web gratuita
+      para coordinar horarios de sesiones de D&amp;D y juegos de rol. Esta Política de Privacidad
+      explica qué información se recopila, cómo se utiliza y protege, y qué derechos te asisten de
+      conformidad con el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018
+      (LOPDGDD).
+    </p>
+
+    <p>
+      Day20 no requiere registro de cuenta, correo electrónico ni perfil personal para crear o
+      unirse a salas. No vendemos, intercambiamos ni alquilamos tu información a terceros.
+    </p>
+
+    <h2>1. Responsable del tratamiento</h2>
+    <p>
+      <strong>Responsable:</strong> Gonzalo León Aragón<br />
+      <strong>Sitio web:</strong> <a href="https://day-20.com">https://day-20.com</a><br />
+      <strong>Correo electrónico:</strong>
+      <a href="mailto:gonzalinux@outlook.com">gonzalinux@outlook.com</a>
+    </p>
+
+    <h2>2. Datos que recopilamos y finalidad</h2>
+    <p><strong>Salas y disponibilidad horaria (almacenados en MongoDB):</strong></p>
+    <ul>
+      <li>
+        <strong>Datos de la sala:</strong> Nombre de la sala, contraseña cifrada (hash), descripción
+        opcional, duración mínima/máxima de sesión, franja horaria y zona horaria.
+      </li>
+      <li>
+        <strong>Datos de jugadores:</strong> Nombre o alias del personaje (no se requiere nombre
+        real), PIN opcional de 4 dígitos (almacenado como hash), zona horaria, disponibilidad
+        semanal y excepciones por fecha.
+      </li>
+      <li>
+        <strong>Finalidad y base jurídica:</strong> Prestación del servicio de coordinación de
+        horarios solicitado por el usuario (art. 6.1.b del RGPD).
+      </li>
+    </ul>
+
+    <p><strong>Formulario de comentarios y sugerencias (opcional):</strong></p>
+    <ul>
+      <li>
+        <strong>Datos:</strong> El mensaje enviado y, de forma totalmente opcional, el nombre y
+        correo electrónico que decidas facilitar.
+      </li>
+      <li>
+        <strong>Finalidad y base jurídica:</strong> Atender tu consulta o mejorar la aplicación,
+        con base en tu consentimiento voluntario al enviar el formulario (art. 6.1.a del RGPD).
+      </li>
+    </ul>
+
+    <p><strong>Encuesta de origen (opcional y anónima):</strong></p>
+    <ul>
+      <li>
+        <strong>Datos:</strong> Respuesta opcional sobre cómo conociste Day20 (buscador, Reddit,
+        Discord, amigo, etc.). No se asocia ningún dato identificativo a la respuesta.
+      </li>
+    </ul>
+
+    <h2>3. Analítica web (sin cookies)</h2>
+    <p>
+      Utilizamos una instancia autoalojada de <strong>Umami Analytics</strong>
+      (<code>stats.gonzalo-leon.site</code>) para obtener estadísticas agregadas de visitas. Umami
+      está diseñado respetando la privacidad: no utiliza cookies, no realiza seguimiento entre
+      sitios web y no almacena datos personales ni direcciones IP completas.
+    </p>
+
+    <h2>4. Cookies y almacenamiento local</h2>
+    <p>
+      Day20 <strong>no</strong> utiliza cookies publicitarias, de marketing ni de seguimiento de
+      terceros. Únicamente empleamos almacenamiento técnico estrictamente necesario (exento de
+      consentimiento previo conforme al artículo 22.2 de la LSSI-CE):
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Nombre</th>
+          <th>Finalidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cookie propia <code>HttpOnly</code></td>
+          <td><code>session</code></td>
+          <td>
+            Token JWT firmado con las salas en las que has iniciado sesión y el personaje
+            seleccionado en cada sala.
+          </td>
+        </tr>
+        <tr>
+          <td><code>localStorage</code></td>
+          <td><code>theme</code></td>
+          <td>Recuerda tu preferencia de tema claro u oscuro en tu dispositivo.</td>
+        </tr>
+        <tr>
+          <td><code>localStorage</code></td>
+          <td><code>day20_rooms</code></td>
+          <td>Guarda la lista de salas visitadas recientemente para acceder rápidamente.</td>
+        </tr>
+        <tr>
+          <td><code>localStorage</code></td>
+          <td>Estado de encuesta</td>
+          <td>Recuerda si has cerrado o respondido la encuesta opcional de origen.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Conservación de los datos</h2>
+    <ul>
+      <li>
+        <strong>Salas y disponibilidad:</strong> Se eliminan automáticamente tras
+        <strong>1 año de inactividad</strong>. Además, cualquier administrador de la sala puede
+        eliminarla permanentemente junto con todos los datos de jugadores en cualquier momento desde
+        los ajustes de la sala.
+      </li>
+      <li>
+        <strong>Comentarios:</strong> Se conservan únicamente durante el tiempo necesario para
+        atender la sugerencia o hasta que solicites su supresión.
+      </li>
+    </ul>
+
+    <h2>6. Seguridad</h2>
+    <ul>
+      <li>Todas las comunicaciones están cifradas mediante HTTPS/TLS.</li>
+      <li>Las contraseñas de salas y los PIN de usuario se almacenan únicamente mediante hash criptográfico.</li>
+      <li>Los tokens de sesión se guardan en cookies <code>HttpOnly</code>.</li>
+      <li>El acceso a la base de datos está restringido al servidor de la aplicación.</li>
+    </ul>
+
+    <h2>7. Transferencias internacionales y terceros</h2>
+    <p>
+      Tanto Day20 como el servidor de analítica están autoalojados en España (UE). No cargamos
+      scripts de seguimiento externos ni fuentes externas de terceros (como Google Fonts o Google
+      Tag Manager), y no realizamos transferencias internacionales de datos fuera del Espacio
+      Económico Europeo.
+    </p>
+
+    <h2>8. Tus derechos</h2>
+    <p>De acuerdo con el RGPD y la LOPDGDD, tienes derecho a:</p>
+    <ul>
+      <li><strong>Acceso:</strong> conocer qué datos personales tratamos sobre ti.</li>
+      <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+      <li><strong>Supresión:</strong> solicitar la eliminación de tus datos.</li>
+      <li><strong>Limitación y oposición:</strong> limitar u oponerte al tratamiento.</li>
+      <li><strong>Portabilidad:</strong> recibir tus datos en un formato estructurado.</li>
+      <li><strong>Retirar el consentimiento</strong> en cualquier momento.</li>
+    </ul>
+    <p>
+      Para ejercer estos derechos, escribe a
+      <a href="mailto:gonzalinux@outlook.com">gonzalinux@outlook.com</a> indicando en el asunto
+      <em>"Consulta Política de Privacidad - Day20"</em>. Responderemos en un plazo máximo de 30
+      días. También tienes derecho a presentar una reclamación ante la Agencia Española de
+      Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>).
+    </p>
+
+    <h2>9. Privacidad de menores</h2>
+    <p>
+      Day20 no está dirigido a menores de 14 años. Si eres padre, madre o tutor y crees que un menor
+      ha facilitado datos personales a través del formulario de comentarios, contáctanos para
+      eliminarlos de inmediato.
+    </p>
+
+    <h2>10. Cambios en esta política</h2>
+    <p>
+      Podemos actualizar esta Política de Privacidad periódicamente. Cualquier cambio se publicará
+      en esta página indicando la nueva fecha de actualización.
+    </p>
+
+    <div class="footer">
+      <a href="privacyPolicy.es.html">Política de Privacidad</a>
+      <a href="legalNotice.es.html">Aviso Legal</a>
+      <a href="/es/">Inicio Day20</a>
+    </div>
+  </body>
+</html>

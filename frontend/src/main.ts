@@ -26,6 +26,13 @@ import {
 } from 'oh-vue-icons/icons'
 import { createPinia } from 'pinia'
 import { ViteSSG } from 'vite-ssg'
+import '@fontsource/amarante'
+import '@fontsource/ruwudu/400.css'
+import '@fontsource/ruwudu/500.css'
+import '@fontsource/ruwudu/600.css'
+import '@fontsource/ruwudu/700.css'
+import '@fontsource-variable/texturina'
+import '@fontsource-variable/texturina/wght-italic.css'
 import './main.css'
 
 import App from './App.vue'
